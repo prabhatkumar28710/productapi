@@ -50,7 +50,7 @@ public class JwtFilter extends OncePerRequestFilter {
 
                 UserDetails user = userService.loadUserByUsername(username);
 
-                if (jwtUtil.validateToken(token, user)) { // ✅ FIX
+                if (jwtUtil.validateToken(token, user)) {
 
                     UsernamePasswordAuthenticationToken auth =
                             new UsernamePasswordAuthenticationToken(

@@ -54,23 +54,23 @@ public class AuthController {
     @PostMapping("/register")
     public String register(@RequestBody RegisterRequest req) {
 
-        // ✅ Check user exists
+        // Check user exists
         if (userRepository.findByUsername(req.getUsername()).isPresent()) {
             throw new RuntimeException("Username already exists");
         }
 
-        // ✅ Get role from DB
+        //  Get role from DB
         RoleEntity role = roleRepository.findByName(req.getRole())
                 .orElseThrow(() -> new RuntimeException("Role not found"));
 
-        // ✅ Create user
+        //  Create user
         User user = new User();
         user.setUsername(req.getUsername());
 
-        // 🔐 Encode password
+        //  Encode password
         user.setPassword(passwordEncoder.encode(req.getPassword()));
 
-        // 🔥 Assign role
+        //  Assign role
         user.getRoles().add(role);
 
         userRepository.save(user);
